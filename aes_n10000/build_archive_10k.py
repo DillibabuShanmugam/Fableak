@@ -15,4 +15,5 @@ for line in open(f"{W}/sca/pts_new.txt"):
     if len(str(d["ct"]))!=32: miss+=1; continue
     T3.append(d["T3"][None]); pt.append(str(d["pt"])); ct.append(str(d["ct"])); ids.append(int(i))
 T3=np.concatenate(T3); np.savez_compressed(f"{W}/data/rounds_archive_10k.npz",T3=T3,pt=np.array(pt),ct=np.array(ct),ids=np.array(ids))
+np.savez_compressed(f"{W}/data/rounds_archive_10k_w11.npz",T3=T3[:, 11, :],pt=np.array(pt),ct=np.array(ct),ids=np.array(ids),window=np.array(11))   # the window the analyses read
 print("archive",T3.shape,"missing/invalid",miss)

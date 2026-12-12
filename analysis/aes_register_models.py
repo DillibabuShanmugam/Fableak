@@ -5,7 +5,7 @@
 import json, os, sys, numpy as np
 M = os.environ.get("FABLEAK_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AES = os.path.join(M, sys.argv[1] if len(sys.argv) > 1 else "aes_naive_sca_L1L2L3_2026-07-27"); PRI = os.path.join(M, "prince")
-TENK = os.path.join(M, "aes_n10000", "data", "rounds_archive_10k.npz")
+TENK = os.path.join(M, "aes_n10000", "data", "rounds_archive_10k_w11.npz")   # window 11 only
 sys.path.insert(0, os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27", "sca")); sys.path.insert(0, os.path.join(PRI, "sca"))
 from aescore import KEY_CW305, key_expansion, SR_SRC, HW, NP_INV, corr_rows  # noqa
 from analyze_layers import weights  # noqa
@@ -66,7 +66,7 @@ def main():
     if tag:
         json.dump(res, open(os.path.join(OUT, "aes_register_models%s.json" % tag), "w"), indent=1); print("\nwrote aes_register_models%s.json" % tag); return
     # ---- 10 000-trace sweep, MTD per byte under each register model -------------------------------
-    d = np.load(TENK, allow_pickle=True); T3 = d["T3"][:, CT_WIN, :].astype(np.int64)
+    d = np.load(TENK, allow_pickle=True); T3 = d["T3"].astype(np.int64)
     ct = np.array([[int(c[2 * i:2 * i + 2], 16) for i in range(16)] for c in d["ct"]], dtype=np.int64); N = len(ct)
     H, hb, B = hyps(ct, k10); L1 = T3 @ w["l1_state"]; L3 = T3 @ w["l3"]; bits = T3[:, ff].astype(float)
     assert np.allclose(hb.sum(1), L1 / C_REG)

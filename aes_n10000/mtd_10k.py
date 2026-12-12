@@ -4,7 +4,7 @@
 # Affiliation: WPI
 import json, os, sys, numpy as np
 M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); W = os.path.join(M, "aes_n10000")
-AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); FIG = os.path.join(M, "esl_crosslayer_paper_2026-07-16/fableak_loop_2026-09-21/figures")
+AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); FIG = os.path.join(M, "paper_figures")
 sys.path.insert(0, os.path.join(AES, "sca"))
 from aescore import KEY_CW305, key_expansion, SR_SRC, HW, NP_INV, corr_rows  # noqa
 from analyze_layers import weights  # noqa
@@ -16,8 +16,8 @@ def mtd_of(rt, env, n):
     for i in range(len(n)):
         if above[i:].all(): return int(n[i])
     return None
-d = np.load(os.path.join(W, "data", "rounds_archive_10k.npz"), allow_pickle=True)
-T3 = d["T3"][:, CT_WIN, :].astype(np.int64)
+d = np.load(os.path.join(W, "data", "rounds_archive_10k_w11.npz"), allow_pickle=True)   # window 11 only
+T3 = d["T3"].astype(np.int64)
 ct = np.array([[int(c[2*i:2*i+2], 16) for i in range(16)] for c in d["ct"]], dtype=np.int64); N = len(ct)
 w = weights(os.path.join(AES, "netmap.json")); k10 = np.frombuffer(key_expansion(KEY_CW305)[10], dtype=np.uint8).astype(int)
 g = np.arange(256, dtype=np.int64)[:, None]

@@ -5,7 +5,7 @@
 import json, re, os, statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHIPDB_TXT = os.path.join(os.environ.get("WORK", "work"), "esl_crosslayer_paper_2026-07-16/chipdb_xc7a35t_classes_2026-07-22.txt")
+CHIPDB_TXT = os.path.join(HERE, "chipdb_xc7a35t_classes_2026-07-22.txt")
 SLICEL_SDF = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/timings/slicel.sdf")
 SLICEM_SDF = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/timings/slicem.sdf")
 NETMAP = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_naive_sca_L1L2L3_2026-07-27/netmap.json")
@@ -179,7 +179,7 @@ out = {
     "_meta": {
         "campaign": "FabLeak power-model load factors, re-derived from database evidence",
         "date": "2026-07-29",
-        "working_dir": os.path.join(os.environ.get("WORK", "work"), "evidence_models_2026-07-29/loadfactors/"),
+        "working_dir": "analysis/loadfactors/",
         "read_only_sources": [
             CHIPDB_TXT, SLICEL_SDF, SLICEM_SDF, NETMAP, BUILD_NETMAP_PY,
             os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/tile_type_*.json"),
