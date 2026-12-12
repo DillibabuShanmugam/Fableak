@@ -4,7 +4,7 @@
 # Affiliation: WPI
 import glob, os, sys
 import numpy as np
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"; AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); sys.path.insert(0, os.path.join(AES, "sca"))
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); sys.path.insert(0, os.path.join(AES, "sca"))
 from analyze_layers import weights
 HERE = os.path.dirname(os.path.abspath(__file__)); BRD = os.path.join(M, "silicon_aes_cw305_16spc_2026-11-17")
 SETS = {16: ("aes_16spc_n5000_off144.npz", 5), 32: ("aes_32spc_n2000_off280.npz", 12), 64: ("aes_64spc_n2000_off560.npz", 20)}

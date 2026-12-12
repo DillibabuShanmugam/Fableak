@@ -5,11 +5,11 @@
 import json, re, os, statistics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHIPDB_TXT = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/esl_crosslayer_paper_2026-07-16/chipdb_xc7a35t_classes_2026-07-22.txt"
-SLICEL_SDF = "/home/dillibabu/f4pga-xc-fasm2bels/third_party/prjxray-db/artix7/timings/slicel.sdf"
-SLICEM_SDF = "/home/dillibabu/f4pga-xc-fasm2bels/third_party/prjxray-db/artix7/timings/slicem.sdf"
-NETMAP = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_naive_sca_L1L2L3_2026-07-27/netmap.json"
-BUILD_NETMAP_PY = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_naive_sca_L1L2L3_2026-07-27/sca/build_netmap.py"
+CHIPDB_TXT = os.path.join(os.environ.get("WORK", "work"), "esl_crosslayer_paper_2026-07-16/chipdb_xc7a35t_classes_2026-07-22.txt")
+SLICEL_SDF = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/timings/slicel.sdf")
+SLICEM_SDF = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/timings/slicem.sdf")
+NETMAP = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_naive_sca_L1L2L3_2026-07-27/netmap.json")
+BUILD_NETMAP_PY = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_naive_sca_L1L2L3_2026-07-27/sca/build_netmap.py")
 
 
 # ---------- 1. Parse chipdb per-class R/C table ----------
@@ -115,7 +115,7 @@ ff_init_m = sdf_m[("FF_INIT", "SLICEM")][0]
 
 
 FDRE_MAPPING_EVIDENCE = (
-    "/home/dillibabu/prjxray/fuzzers/011-clb-ffconfig/generate.py:69: "
+    "prjxray/fuzzers/011-clb-ffconfig/generate.py:69: "
     "'CLBLM_L CLBLM_L_X10Y137 30 13 SLICE_X13Y137/AFF REG_INIT 1 FDRE' -- "
     "FDRE is fuzzed through the REG_INIT configuration bit, which is the same "
     "bit that selects the REG_INIT_FF SDF celltype (as opposed to FF_INIT). "
@@ -179,11 +179,11 @@ out = {
     "_meta": {
         "campaign": "FabLeak power-model load factors, re-derived from database evidence",
         "date": "2026-07-29",
-        "working_dir": "/media/dillibabu/PortableSSD/code/MX_SE_SCA/evidence_models_2026-07-29/loadfactors/",
+        "working_dir": os.path.join(os.environ.get("WORK", "work"), "evidence_models_2026-07-29/loadfactors/"),
         "read_only_sources": [
             CHIPDB_TXT, SLICEL_SDF, SLICEM_SDF, NETMAP, BUILD_NETMAP_PY,
-            "/home/dillibabu/f4pga-xc-fasm2bels/third_party/prjxray-db/artix7/tile_type_*.json",
-            "/media/dillibabu/PortableSSD/code/MX_SE_SCA/cw305_aes_opensource_2026-07-22/aes/cw305_sdfrun_routed.json",
+            os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/tile_type_*.json"),
+            os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes/cw305_sdfrun_routed.json"),
         ],
         "rejected_old_values": {
             "C_reg": {"value": 8, "reason": "un-referenced hand ratio, no provenance"},
@@ -342,7 +342,7 @@ out = {
         "per_token_model": {
             "upgrade_attempted": "Map each ROUTING token to its own named wire/PIP and hence its own (measured) capacitance, instead of one of two blanket class-median constants.",
             "original_blocker_as_stated": "chipdb dump lists 127 wire classes and 268 PIP classes by INDEX ONLY (w000..w126, p000..p267); a ROUTING token cannot be mapped to its class without the nextpnr-xilinx chipdb binary (to decode index->name).",
-            "blocker_status_on_this_machine": "CONFIRMED STILL BLOCKED for the originally-proposed route. `find / -iname '*nextpnr*'` and `find / -iname '*.bin'` were run to completion; oss-cad-suite (/home/dillibabu/oss-cad-suite) ships nextpnr-ice40, -ecp5, -nexus, -machxo2, -himbaechel, -generic, but NO nextpnr-xilinx binary and NO xc7a35t*.bin chipdb exist anywhere on this filesystem. The w000..w126/p000..p267 class *names* remain unrecoverable here.",
+            "blocker_status_on_this_machine": "CONFIRMED STILL BLOCKED for the originally-proposed route. `find / -iname '*nextpnr*'` and `find / -iname '*.bin'` were run to completion; oss-cad-suite (oss-cad-suite) ships nextpnr-ice40, -ecp5, -nexus, -machxo2, -himbaechel, -generic, but NO nextpnr-xilinx binary and NO xc7a35t*.bin chipdb exist anywhere on this filesystem. The w000..w126/p000..p267 class *names* remain unrecoverable here.",
             "alternative_route_used": "prjxray-db per-tile-type JSON files (third_party/prjxray-db/artix7/tile_type_<TYPE>.json) carry NAME-KEYED wire and PIP tables with direct cap/res fields, independent of the nextpnr chipdb binary. This is the route the original blocker note flagged as unconfirmed ('reachable from prjxray-db's name-keyed timing tables') -- it IS reachable, with partial coverage (see below).",
             "resolve_tokens_py": os.path.join(HERE, "resolve_tokens.py"),
             "coverage": coverage,

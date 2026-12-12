@@ -2,9 +2,10 @@
 # Description: Translate a nextpnr SDF (logical names) into a physical SDF whose instance paths match the fasm2bels netlist,
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import json, re, sys, collections
 
-BASE = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow"
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow")
 ROUTED = f"{BASE}/cw305_sdfrun_routed.json"
 NETLIST = f"{BASE}/cw305_sdfrun_phys.v"
 SDF = f"{BASE}/cw305_sdfrun.sdf"

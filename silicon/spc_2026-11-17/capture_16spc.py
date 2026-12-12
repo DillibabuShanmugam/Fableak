@@ -2,9 +2,10 @@
 # Description: CW305 AES capture at 16 samples per clock cycle, synchronous to the target clock (6 MHz), window from round 9 to one cycle after the ciphertext load
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import sys, time, numpy as np, chipwhisperer as cw
 from Crypto.Cipher import AES
-BS = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/cw305_aes_openflow_board_2026-09-23/work/cw305_top_tq.bit"
+BS = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "board_flow/work/cw305_top_tq.bit")
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 0; OFF = int(sys.argv[2]) if len(sys.argv) > 2 else 0; NS = int(sys.argv[3]) if len(sys.argv) > 3 else 400; FT = 6E6; GAIN = float(sys.argv[4]) if len(sys.argv) > 4 else 25; KEY = bytes(range(16))
 scope = cw.scope(); target = cw.target(scope, cw.targets.CW305, bsfile=BS, force=True); print("programmed:", target.fpga.isFPGAProgrammed())
 target.vccint_set(1.0); target.pll.pll_enable_set(True); target.pll.pll_outenable_set(False, 0); target.pll.pll_outenable_set(True, 1); target.pll.pll_outenable_set(False, 2)

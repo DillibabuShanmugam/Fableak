@@ -10,7 +10,7 @@ import sys
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "build")
 SLICEL = (sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--")
-          else "/home/dillibabu/f4pga-xc-fasm2bels/third_party/prjxray-db/artix7/timings/slicel.sdf")
+          else os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/timings/slicel.sdf"))
 DESIGN = os.environ.get("DESIGN", "prince_cw305")
 ROUTED = f"{BASE}/{DESIGN}_routed.json"
 NETLIST = f"{BASE}/{DESIGN}_phys.v"

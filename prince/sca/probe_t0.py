@@ -9,8 +9,8 @@ import tempfile
 
 import numpy as np
 
-SCA = '/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/sca'
-BUILD = '/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/build'
+SCA = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "prince/sca")
+BUILD = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "prince/build")
 sys.path.insert(0, SCA)
 from run_campaign import parse_vcd
 

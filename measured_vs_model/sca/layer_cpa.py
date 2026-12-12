@@ -20,9 +20,9 @@ def fit(ct, y):                      # least squares, returns 16 x 8 bit weights
     b = np.linalg.lstsq(X[:n], y[:n], rcond=None)[0]; rho = np.corrcoef(X[n:] @ b, y[n:])[0, 1]
     b = np.linalg.lstsq(X, y, rcond=None)[0]; return b[1:].reshape(16, 8), rho
 # simulated layer traces
-a = np.load(os.path.join(M, "aes_n10000_2026-09-22/data/rounds_archive_10k.npz"), allow_pickle=True)
+a = np.load(os.path.join(M, "aes_n10000/data/rounds_archive_10k.npz"), allow_pickle=True)
 ct3 = cts(a["ct"]); T = a["T3"][:, W11, :].astype(np.int64); L3 = T @ w["l3"]; L1 = T @ w["l1_state"]
-c = np.load(os.path.join(M, "cell_delay_backfill_2026-09-22/aes/data/rounds_archive.npz"), allow_pickle=True)
+c = np.load(os.path.join(M, "cell_delay_backfill/aes/data/rounds_archive.npz"), allow_pickle=True)
 ct2 = [cts(c["ct"])]; L2 = [c["T2"][:, W11, :].astype(np.int64) @ w["l2"]]
 new = [f for f in sorted(glob.glob(os.path.join(BASE, "data/rounds/r*.npz"))) if not f.endswith(".tmp.npz")]
 d = [np.load(f, allow_pickle=True) for f in new]

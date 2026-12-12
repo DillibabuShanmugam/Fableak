@@ -9,17 +9,17 @@ RTL="$HERE/../rtl"
 OUT="$HERE/../build"
 mkdir -p "$OUT"
 
-YOSYS=/home/dillibabu/oss-cad-suite/bin/yosys
-YSHARE=/home/dillibabu/oss-cad-suite/share/yosys
+YOSYS=${YOSYS:-yosys}
+YSHARE=${YSHARE:-$(yosys-config --datdir)}
 
-NPX=/media/dillibabu/PortableSSD/tools/PQC/tools/nextpnr-xilinx
+NPX=${NEXTPNR_XILINX:?set NEXTPNR_XILINX to the nextpnr-xilinx folder}
 NEXTPNR="$NPX/build/nextpnr-xilinx"
 CHIPDB="$NPX/xilinx/xc7a35tftg256-2.bin"
 DBROOT="$NPX/xilinx/external/prjxray-db/artix7"
 PART=xc7a35tftg256-2
 XDC="$HERE/cw305_io_prince.xdc"
 
-XRAY=/home/dillibabu/prjxray
+XRAY=${PRJXRAY:?set PRJXRAY to the prjxray folder}
 FASM2FRAMES="$XRAY/utils/fasm2frames.py"
 FRAMES2BIT="$XRAY/build_ssd/tools/xc7frames2bit"
 

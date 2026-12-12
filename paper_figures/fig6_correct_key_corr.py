@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-# Description: Fig. 7, correct-key correlation per key unit, four panels in one row
+# Description: Fig. 6, correct-key correlation of the interconnect trace and of the residual for AES-P1 and PRINCE-P1 against the number of traces
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import json, os
@@ -21,7 +20,7 @@ for i, (a, (v, lab, title)) in enumerate(zip(ax, panels)):
     for k in range(16):
         d = mt[k] is not None
         a.plot(n, T[:, k], color=RED if d else GREY, lw=0.8, zorder=3 if d else 2)
-    a.plot(n, np.median(E, 1), color="0.2", lw=1.0, ls="--", zorder=4)
+    a.plot(n, np.median(E, 1), color="black", lw=1.0, ls="--", zorder=4)
     isaes = v is aes
     a.set_title(title, fontsize=8, pad=2)
     a.set_xlim(0, v["N"] * 1.03); a.set_ylim(0, 0.38 if isaes else 1.0)
@@ -34,9 +33,9 @@ for i, (a, (v, lab, title)) in enumerate(zip(ax, panels)):
     for sp in ("top", "right"): a.spines[sp].set_visible(False)
 ax[0].set_ylabel("correct-key |r|", fontsize=8, labelpad=1)
 fig.text(0.0, 0.045, "traces N", fontsize=8, va="center")
-fig.legend(handles=[Line2D([], [], color=RED, lw=0.9, label="disclosed"), Line2D([], [], color=GREY, lw=0.9, label="not disclosed"),
-                    Line2D([], [], color="0.2", lw=0.8, ls="--", label="wrong key")],
+fig.legend(handles=[Line2D([], [], color=RED, lw=0.9, label="recovered"), Line2D([], [], color=GREY, lw=0.9, label="not recovered"),
+                    Line2D([], [], color="black", lw=0.8, ls="--", label="wrong key")],
            frameon=False, loc="lower right", ncol=3, fontsize=7.6, handlelength=1.2, columnspacing=0.8, handletextpad=0.4,
            bbox_to_anchor=(1.0, -0.03))
 for a, x0 in zip(ax, (0.115, 0.33, 0.585, 0.80)): a.set_position([x0, 0.30, 0.185, 0.57])
-fig.savefig(os.path.join(OUT, "fig7_correct_key_corr.pdf"))
+fig.savefig(os.path.join(OUT, "fig6_correct_key_corr.pdf"))

@@ -3,8 +3,8 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import json, re, os, numpy as np
-M="/media/dillibabu/PortableSSD/code/MX_SE_SCA"
-S1=f"{M}/prince_cw305_2026-07-30"; S2=f"{M}/prince_cw305_seed2_2026-09-21"
+M=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+S1=f"{M}/prince"; S2=f"{M}/prince_seed2"
 def bels(p):
     c=json.load(open(p))["modules"]["top"]["cells"]
     return {k:v.get("attributes",{}).get("NEXTPNR_BEL","") for k,v in c.items()}

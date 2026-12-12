@@ -2,13 +2,14 @@
 # Description: Characterise where activity sits in the dump window, to choose the analysis window
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import sys
 import numpy as np
 
-sys.path.insert(0, '/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_seed2_2026-09-21/sca')
+sys.path.insert(0, os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "prince_seed2/sca"))
 from tvla_campaign import net_classes
 
-BUILD = '/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_seed2_2026-09-21/build'
+BUILD = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "prince_seed2/build")
 cls = net_classes()
 cone = set(l.strip() for l in open(BUILD + '/netmap_sbox1_keys.txt') if l.strip())
 

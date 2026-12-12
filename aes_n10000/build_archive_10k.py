@@ -3,8 +3,8 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import numpy as np, os
-W="/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_n10000_2026-09-22"
-A="/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_naive_sca_L1L2L3_2026-07-27"
+W=os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")), "aes_n10000")
+A=os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")), "aes_naive_sca_L1L2L3_2026-07-27")
 o=np.load(f"{A}/data/rounds_archive.npz",allow_pickle=True)
 T3=[o["T3"].astype(np.int16)]; pt=list(map(str,o["pt"])); ct=list(map(str,o["ct"])); ids=[int(i) for i in o["ids"]]
 miss=0

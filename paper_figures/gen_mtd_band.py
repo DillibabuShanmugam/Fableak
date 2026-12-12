@@ -4,8 +4,8 @@
 # Affiliation: WPI
 import json, os, sys
 import numpy as np
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"; OUT = os.path.dirname(os.path.abspath(__file__))
-AES1 = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); PRI1 = os.path.join(M, "prince_cw305_2026-07-30")
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); OUT = os.path.dirname(os.path.abspath(__file__))
+AES1 = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); PRI1 = os.path.join(M, "prince")
 sys.path.insert(0, os.path.join(AES1, "sca")); sys.path.insert(0, os.path.join(PRI1, "sca"))
 from aescore import KEY_CW305, key_expansion, SR_SRC, HW, NP_INV, corr_rows  # noqa
 from analyze_layers import weights  # noqa

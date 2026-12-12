@@ -75,7 +75,7 @@ def main():
     print("AES source %s  N=%d  window index %d = [2570,2590) ns" % (os.path.basename(arch), N, CT_WIN))
     print("  L1 nets %d, L2/L3 nets %d, distinct L3 loads %d"
           % (int((w["l1_state"] > 0).sum()), int(comb.sum()), len(set(w["l3"][comb]))))
-    res = {"N": N, "source": arch, "window": "[2570,2590) ns, index 11", "nperm": NPERM}
+    res = {"N": N, "source": os.path.relpath(arch, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "window": "[2570,2590) ns, index 11", "nperm": NPERM}
 
     # ---- split -------------------------------------------------------------
     F2, G2 = T2 % 2, T2 - T2 % 2

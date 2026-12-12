@@ -4,7 +4,7 @@
 # Affiliation: WPI
 import os, re, subprocess, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(HERE)
-FLOW = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/cw305_aes_opensource_2026-07-22/aes"
+FLOW = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")), "aes")
 sys.path.insert(0, HERE)
 import netpower
 from netpower import build_index, extract

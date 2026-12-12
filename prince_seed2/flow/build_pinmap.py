@@ -10,8 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "..", "build")
 
 XDC = os.path.join(HERE, "cw305_io_prince.xdc")
-CSV = ("/media/dillibabu/PortableSSD/tools/PQC/tools/nextpnr-xilinx/"
-       "xilinx/external/prjxray-db/artix7/xc7a35tftg256-2/package_pins.csv")
+CSV = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/xc7a35tftg256-2/package_pins.csv")
 NET = os.path.join(BUILD, "prince_cw305_phys.v")
 OUT = os.path.join(BUILD, "dut_wrap.v")
 

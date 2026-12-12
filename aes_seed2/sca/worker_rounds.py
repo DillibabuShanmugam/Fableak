@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
-FLOW = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow"
+FLOW = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow")
 sys.path.insert(0, HERE)
 import netpower                                            # noqa: E402
 

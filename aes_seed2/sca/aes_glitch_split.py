@@ -8,9 +8,9 @@ import sys
 
 import numpy as np
 
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"
-AES = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21"
-PRI = os.path.join(M, "prince_cw305_2026-07-30")
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+AES = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2")
+PRI = os.path.join(M, "prince")
 OUT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AES, "sca"))
 sys.path.insert(0, os.path.join(PRI, "sca"))

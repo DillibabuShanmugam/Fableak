@@ -56,7 +56,7 @@ def main():
     tk = true_key_nibbles()
     B = transition_bits(pts)
     rng = np.random.default_rng(20260921)
-    res = {"N": N, "source": [os.path.join(PRI, "build", "n1000_%s.npz" % k) for k in ("l2", "l3", "full")],
+    res = {"N": N, "source": [os.path.relpath(os.path.join(PRI, "build", "n1000_%s.npz" % k), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) for k in ("l2", "l3", "full")],
            "loads": {"C_ROUTE": C_ROUTE, "C_LUT": C_LUT}}
 
     L1 = d["l2"]["S"][:, 0].astype(float)

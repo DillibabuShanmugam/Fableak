@@ -1,6 +1,6 @@
 {
  "N": 2159,
- "source": "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_naive_sca_L1L2L3_2026-07-27/data/rounds_archive.npz",
+ "source": "aes_naive_sca_L1L2L3_2026-07-27/data/rounds_archive.npz",
  "window": "[2570,2590) ns, index 11",
  "nperm": 1000,
  "functional_identical_across_streams": true,

@@ -7,10 +7,10 @@ set -eo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../build"
 
-REPO=/media/dillibabu/PortableSSD/backup_folders/Desktop/Experiments/f4pga-xc-fasm2bels-master
-PY=/home/dillibabu/miniconda3/envs/f4pga_xc_fasm2bels/bin/python
-DB=/media/dillibabu/PortableSSD/code/faultanalysis/croc_cvxif_mlkem_25Apr/phase22_captureE2_re_backtrack/results/M_BT0_fasm_2026-05-19/fasm2bels/xc7a35tftg256-2_channels.db
-DBROOT=/media/dillibabu/PortableSSD/tools/PQC/tools/nextpnr-xilinx/xilinx/external/prjxray-db/artix7
+REPO=${FASM2BELS:?set FASM2BELS to the f4pga-xc-fasm2bels folder}
+PY=${PY:-python3}
+DB=${FASM2BELS_DB:?set FASM2BELS_DB to the xc7a35tftg256-2_channels.db file}
+DBROOT=${PRJXRAY_DB:?set PRJXRAY_DB to the prjxray-db folder}/artix7
 PART=xc7a35tftg256-2
 
 cd "$REPO"

@@ -8,8 +8,8 @@ import sys
 
 import numpy as np
 
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"
-PRI = os.path.join(M, "prince_cw305_seed2_2026-09-21")
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+PRI = os.path.join(M, "prince_seed2")
 OUT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(PRI, "sca"))
 from common_n1000 import hyp_hw, true_key_nibbles, corr, transition_bits, max_t, perm_null  # noqa

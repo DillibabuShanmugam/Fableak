@@ -3,7 +3,8 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 set -eo pipefail
-D=/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_seed2_2026-09-21
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+D=$ROOT/prince_seed2
 export SEED=${SEED:-2}
 cd "$D"; mkdir -p build results_seed2_n1000
 log(){ echo "[$(date +%H:%M:%S)] $*"; }

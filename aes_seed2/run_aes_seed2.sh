@@ -3,15 +3,15 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 set -eo pipefail
-S=/media/dillibabu/PortableSSD/code/MX_SE_SCA
-D=$S/aes_seed2_2026-09-21
-O=/media/dillibabu/PortableSSD/code/croc_cvxif_mlkem_25Apr_08june26_15jun26/nextpnr_smoke_test_2026-06-04/openflow_35t
-NPX=/media/dillibabu/PortableSSD/tools/PQC/tools/nextpnr-xilinx
+S=$ROOT
+D=$S/aes_seed2
+O=${OPENFLOW_35T:?set OPENFLOW_35T to the openflow_35t folder}
+NPX=${NEXTPNR_XILINX:?set NEXTPNR_XILINX to the nextpnr-xilinx folder}
 NEXTPNR="$NPX/build/nextpnr-xilinx"; CHIPDB="$NPX/xilinx/xc7a35tftg256-2.bin"
 DBROOT="$NPX/xilinx/external/prjxray-db/artix7"; PART=xc7a35tftg256-2
-REPO=/media/dillibabu/PortableSSD/backup_folders/Desktop/Experiments/f4pga-xc-fasm2bels-master
-PY=/home/dillibabu/miniconda3/envs/f4pga_xc_fasm2bels/bin/python
-DB=/media/dillibabu/PortableSSD/code/faultanalysis/croc_cvxif_mlkem_25Apr/phase22_captureE2_re_backtrack/results/M_BT0_fasm_2026-05-19/fasm2bels/xc7a35tftg256-2_channels.db
+REPO=${FASM2BELS:?set FASM2BELS to the f4pga-xc-fasm2bels folder}
+PY=${PY:-python3}
+DB=${FASM2BELS_DB:?set FASM2BELS_DB to the xc7a35tftg256-2_channels.db file}
 export SEED=${SEED:-2}; N=${N:-1000}; J=${J:-14}
 cd "$D"; log(){ echo "[$(date +%H:%M:%S)] $*"; }
 log "1/8 nextpnr --seed $SEED (same JSON and XDC as seed 1)"

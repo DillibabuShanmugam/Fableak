@@ -2,8 +2,9 @@
 # Description: AES route-delay campaign to N=10000: waits for the cell-delay backfill job to finish, then simulates the 7841
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
-W=/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_n10000_2026-09-22
-B=/media/dillibabu/PortableSSD/code/MX_SE_SCA/cell_delay_backfill_2026-09-22/run_sims_2026-09-22.log
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+W=$ROOT/aes_n10000
+B=$ROOT/cell_delay_backfill/run_sims_2026-09-22.log
 log(){ echo "[$(date +%H:%M:%S)] $*"; }
 log "waiting for backfill DONE"
 while ! grep -q DONE "$B" 2>/dev/null && pgrep -f "worker_rounds_l2.py|campaign_n1000.py" >/dev/null; do sleep 60; done

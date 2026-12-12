@@ -3,8 +3,8 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import os, re, sys, subprocess, json, time, numpy as np
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"; A = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27")
-FLOW = os.path.join(M, "cw305_aes_opensource_2026-07-22", "aes"); OUT = os.path.join(M, "aes_fine_2026-09-23", "saif")
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); A = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27")
+FLOW = os.path.join(M, "aes"); OUT = os.path.join(M, "aes_fine", "saif")
 sys.path.insert(0, os.path.join(A, "sca")); from netpower import build_index, scan_header  # noqa
 W0, W1 = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (2_570_000, 2_590_000)
 NM, KEYS, KIDX = build_index(os.path.join(A, "netmap.json"))

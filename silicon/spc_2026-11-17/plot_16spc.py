@@ -7,7 +7,7 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "serif", "font.size": 7.6, "font.weight": "bold", "axes.labelweight": "bold", "axes.titleweight": "bold", "axes.linewidth": 0.9, "xtick.major.width": 0.9, "ytick.major.width": 0.9})
-HERE = os.path.dirname(os.path.abspath(__file__)); M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"; AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); sys.path.insert(0, os.path.join(AES, "sca"))
+HERE = os.path.dirname(os.path.abspath(__file__)); M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); AES = os.path.join(M, "aes_naive_sca_L1L2L3_2026-07-27"); sys.path.insert(0, os.path.join(AES, "sca"))
 from analyze_layers import weights
 w = weights(os.path.join(AES, "netmap.json")); meas = np.load(os.path.join(HERE, "aes_16spc_n5000_off144.npz")); old = np.load(os.path.join(M, "silicon_aes_cw305_2026-09-23/openflow/openflow_cpa_5000.npz"))
 assert (meas["ct"] == old["ct"]).all()                                    # same plaintext order as the earlier capture that the simulation follows

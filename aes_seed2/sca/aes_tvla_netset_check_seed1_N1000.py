@@ -4,10 +4,10 @@
 # Affiliation: WPI
 import json, os, re, sys
 import numpy as np
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"
-AES = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_naive_sca_L1L2L3_2026-07-27"
-PRI = os.path.join(M, "prince_cw305_2026-07-30")
-OUT = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/results/seed1_N1000"
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
+AES = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_naive_sca_L1L2L3_2026-07-27")
+PRI = os.path.join(M, "prince")
+OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/results/seed1_N1000")
 sys.path.insert(0, os.path.join(AES, "sca")); sys.path.insert(0, os.path.join(PRI, "sca"))
 from aescore import KEY_CW305, key_expansion, SR_SRC, HW, NP_INV, corr_rows
 from analyze_layers import weights
@@ -21,7 +21,7 @@ N = len(ct)
 w = weights(os.path.join(AES, "netmap.json"))
 nm = json.load(open(os.path.join(AES, "netmap.json"))); keys = sorted(nm); kidx = {k: i for i, k in enumerate(keys)}
 state = [k for k in keys if nm[k]["net"].startswith("aes_core.sbb_i[")]; sset = set(state)
-phys = open(os.path.join(M, "cw305_aes_opensource_2026-07-22", "aes", "cw305_sdfrun_phys.v")).read()
+phys = open(os.path.join(M, "aes", "cw305_sdfrun_phys.v")).read()
 FF = re.compile(r"\b(FDRE|FDSE)\b\s*#\((.*?)\)\s*(\S+)\s*\((.*?)\);", re.S)
 drv = []
 for m in FF.finditer(phys):

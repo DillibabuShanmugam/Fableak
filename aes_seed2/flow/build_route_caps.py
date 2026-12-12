@@ -2,9 +2,10 @@
 # Description: Per-NET routed capacitance for L3, from the routed JSON + chipdb class caps. C_route(net) =
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import json, re
 
-BASE = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow"
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow")
 C_WIRE = 7955.0
 C_PIP = 8473.0
 

@@ -3,8 +3,8 @@
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import json, os, sys, numpy as np
-M = "/media/dillibabu/PortableSSD/code/MX_SE_SCA"; OUT = os.path.dirname(os.path.abspath(__file__))
-PRI1 = os.path.join(M, "prince_cw305_2026-07-30"); sys.path.insert(0, os.path.join(PRI1, "sca"))
+M = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); OUT = os.path.dirname(os.path.abspath(__file__))
+PRI1 = os.path.join(M, "prince"); sys.path.insert(0, os.path.join(PRI1, "sca"))
 from common_n1000 import hyp_hw, true_key_nibbles, corr  # noqa
 from tvla_campaign import C_ROUTE  # noqa
 def resid(y, x):
@@ -15,8 +15,8 @@ def mtd_of(rt, env, n):
         if above[i:].all(): return int(n[i])
     return None
 R = json.load(open(os.path.join(OUT, "mtd_vs_n.json")))
-for s, orig in ((1, os.path.join(PRI1, "build", "n1000_l3.npz")), (2, os.path.join(M, "prince_cw305_seed2_2026-09-21", "build", "n1000_l3.npz"))):
-    d = np.load(os.path.join(M, "prince_n4000_2026-09-22", "seed%d" % s, "n4000_l3.npz"), allow_pickle=True)
+for s, orig in ((1, os.path.join(PRI1, "build", "n1000_l3.npz")), (2, os.path.join(M, "prince_seed2", "build", "n1000_l3.npz"))):
+    d = np.load(os.path.join(M, "prince_n4000", "seed%d" % s, "n4000_l3.npz"), allow_pickle=True)
     o = np.load(orig, allow_pickle=True)
     same = np.array_equal(d["pts"][:1000], o["pts"]) and np.array_equal(d["Tcone"][:1000], o["Tcone"]) and np.allclose(d["S"][:1000], o["S"])
     pts = d["pts"].astype(np.uint64); N = len(pts); H = hyp_hw(pts); tk = true_key_nibbles()

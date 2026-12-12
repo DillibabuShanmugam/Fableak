@@ -4,6 +4,7 @@
 # Affiliation: WPI
 import json, os, numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42; matplotlib.rcParams["ps.fonttype"] = 42
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = HERE
 L = lambda f: json.load(open(os.path.join(D, f)))
@@ -22,12 +23,12 @@ for c, (title, T, C, xmax, xt, chance) in enumerate(DATA):
         a.set_ylim(0, max(7.0, t.max() * 1.4))
         u = np.array(C[k]["rank0"]); b = a.twinx()
         b.bar(tt, u, width=0.12 if c == 0 else 0.1, color="0.55", lw=0, zorder=1)
-        b.set_ylim(0, 16 / 0.62); b.set_yticks([0, 16]); b.tick_params(length=1.5, pad=1, labelsize=6.5, colors="0.4")
+        b.set_ylim(0, 16 / 0.62); b.set_yticks([0, 16]); b.tick_params(length=1.5, pad=1, labelsize=6.5, colors="black")
         b.spines["top"].set_visible(False)
         a.set_zorder(b.get_zorder() + 1); a.patch.set_visible(False)
-        a.plot(tt, t, color=col, lw=0.8); a.axhline(4.5, color="0.3", lw=0.45, ls="--")
+        a.plot(tt, t, color=col, lw=0.8); a.axhline(4.5, color="black", lw=0.45, ls="--")
         a.annotate("%.1f" % t[i], (tt[i], t[i]), xytext=(3, -1), textcoords="offset points", fontsize=6.5, color=col, va="center")
-        a.text(0.98, 0.93, "%d of 16" % u.max(), transform=a.transAxes, fontsize=6.3, ha="right", va="top", color="0.25")
+        a.text(0.98, 0.93, "%d of 16" % u.max(), transform=a.transAxes, fontsize=6.3, ha="right", va="top", color="black")
         a.tick_params(length=1.5, pad=1, labelsize=6.5); a.spines["top"].set_visible(False)
         if c == 0: a.set_ylabel(nm, labelpad=2, fontsize=7, family="sans-serif")
     ax[0, c].set_title(title, fontsize=7.5, pad=2)

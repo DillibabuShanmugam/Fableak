@@ -1,9 +1,9 @@
 {
  "N": 1000,
  "source": [
-  "/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/build/n1000_l2.npz",
-  "/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/build/n1000_l3.npz",
-  "/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/build/n1000_full.npz"
+  "prince/build/n1000_l2.npz",
+  "prince/build/n1000_l3.npz",
+  "prince/build/n1000_full.npz"
  ],
  "loads": {
   "C_ROUTE": 7536.0,

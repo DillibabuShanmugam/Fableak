@@ -2,12 +2,13 @@
 # Description: Generate a wrapper (module cw305_top_rtl, RTL-named ports) that instantiates the fasm2bels physical
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import re, sys, collections
 
-XDC = "/media/dillibabu/PortableSSD/code/croc_cvxif_mlkem_25Apr_08june26_15jun26/nextpnr_smoke_test_2026-06-04/openflow_35t/cw305_io.xdc"
-CSV = "/media/dillibabu/PortableSSD/tools/PQC/tools/nextpnr-xilinx/xilinx/external/prjxray-db/artix7/xc7a35tftg256-2/package_pins.csv"
-NET = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow/cw305_sdfrun_phys.v"
-OUT = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow/dut_wrap.v"
+XDC = os.path.join(os.environ.get("OPENFLOW_35T", "openflow_35t"), "cw305_io.xdc")
+CSV = os.path.join(os.environ.get("PRJXRAY_DB", "prjxray-db"), "artix7/xc7a35tftg256-2/package_pins.csv")
+NET = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow/cw305_sdfrun_phys.v")
+OUT = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow/dut_wrap.v")
 
 # 1. signal(+bit) -> pin
 sig2pin = {}

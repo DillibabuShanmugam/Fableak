@@ -6,7 +6,7 @@ import json, os, re, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
-FLOW = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow"
+FLOW = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow")
 
 C_WIRE, C_PIP = 7955.0, 8473.0
 LONG_RE = re.compile(r'/(LH|LV|LVB)[-B]?\d*')

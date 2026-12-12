@@ -2,9 +2,10 @@
 # Description: L2 ONLY: translate the nextpnr per-cell IOPATH (cell-delay) records into a physical-named IOPATH SDF for the
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import json, re, collections
 
-BASE = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/aes_seed2_2026-09-21/flow"
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "aes_seed2/flow")
 ROUTED = f"{BASE}/cw305_sdfrun_routed.json"
 NETLIST = f"{BASE}/cw305_sdfrun_phys.v"
 SDF = f"{BASE}/cw305_sdfrun.sdf"

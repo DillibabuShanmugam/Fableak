@@ -2,9 +2,10 @@
 # Description: [PRINCE vehicle] Translate a nextpnr SDF (logical names) into a physical SDF whose instance paths match the
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
+import os
 import json, re, sys, collections
 
-BASE = "/media/dillibabu/PortableSSD/code/MX_SE_SCA/prince_cw305_2026-07-30/build"
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")), "prince/build")
 ROUTED  = f"{BASE}/prince_cw305_routed.json"
 NETLIST = f"{BASE}/prince_cw305_phys.v"
 SDF     = f"{BASE}/prince_cw305.sdf"
