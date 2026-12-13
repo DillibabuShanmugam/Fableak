@@ -23,9 +23,9 @@ def share(run, o):                   # time profile of trace 0 in the ciphertext
     t = np.array([x for k, v in S.tog[run].items() if S.op(k) == o for x in v["times_ps"]]) // 5000
     return np.array([(t == i).sum() for i in range(4)], float) / max(len(t), 1)
 rows = []; reg = [A3[:, c][:, opk == "state register"].sum(1) for c in (0, 1)]
-rows.append(("State register", np.concatenate([reg[0].mean() * np.array([1, 0, 0, 0.]), reg[1].mean() * np.array([1, 0, 0, 0.])]), ["-", "%.2f" % np.corrcoef(reg[0], HYP)[0, 1], "%d" % rec(reg[0]), "-", "1.00", "16"]))
+rows.append(("State reg", np.concatenate([reg[0].mean() * np.array([1, 0, 0, 0.]), reg[1].mean() * np.array([1, 0, 0, 0.])]), ["-", "%.2f" % np.corrcoef(reg[0], HYP)[0, 1], "%d" % rec(reg[0]), "-", "1.00", "16"]))
 for A, run in ((A2, "cell"), (A3, "route")):
-    for o, lab in (("SubBytes", "S-box logic"), ("ShiftRows and MixColumns", "MixColumns"), ("AddRoundKey", "AddRoundKey"), ("key schedule", "Key schedule")):
+    for o, lab in (("SubBytes", "SBox"), ("ShiftRows and MixColumns", "MixCol"), ("AddRoundKey", "ARK"), ("key schedule", "Key sched")):
         z = []; st = []
         for c in (0, 1):
             x = A[:, c][:, opk == o]; tot = x.sum(1); G = tot - (x % 2).sum(1); const = tot.std() == 0
@@ -34,4 +34,4 @@ for A, run in ((A2, "cell"), (A3, "route")):
 print("AES-P1, N = %d: label | 4 samples round-10 cycle | 4 samples ciphertext cycle | glitches, r, bytes per cycle" % len(HYP))
 for r in rows: print("%-15s %s | %s" % (r[0], " ".join("%6.0f" % v for v in r[1]), " ".join("%6s" % v for v in r[2])))
 import heatmap_style
-W, H = heatmap_style.draw(rows, [(0, 0, "L1"), (1, 4, "L2"), (5, 8, "L3")], ["R9 update", "R10 update"], ["glitches", "$r$", "bytes"], OUT, "transitions per sample (5 ns each)", cell_w=0.172, row_h=0.125, fs=8.0, fs_big=6.4, stat_x=(0.95, 2.5, 3.75), stat_w=4.8, grp_gap=0.42, cyc_gap=0.75, fs_head=7.0, scale_bar="corner", col_w=(1.2, 1.05, 0.62, 0.62))
+W, H = heatmap_style.draw(rows, [(0, 0, "L1"), (1, 4, "L2"), (5, 8, "L3")], ["R9 update", "R10 update"], ["glitches", "$r$", "bytes"], OUT, "transitions per sample (5 ns each)", cell_w=0.172, row_h=0.125, fs=8.0, fs_big=6.4, stat_x=(0.95, 2.5, 3.75), stat_w=4.8, grp_gap=0.42, cyc_gap=0.75, fs_head=7.0, scale_bar="corner", col_w=(1.2, 1.05, 0.62, 0.62), tick_labels=["10", "$10^2$", "$10^3$"])
