@@ -37,7 +37,7 @@ def draw(rows, groups, cycles, heads, out, bottom_label, cell_w=0.19, row_h=0.13
     SX = [xr + k * stat_w + s for k in range(ncyc) for s in stat_x]
     x1 = xr + ncyc * stat_w - 0.25
     corner = scale_bar == "corner"                      # colour scale in the empty top-left corner
-    top = -2.15 if cycles[0] else (-2.1 if corner else -1.25)
+    top = -2.55 if cycles[0] else (-2.1 if corner else -1.25)
     y_end = Y[-1] + 0.5; bot = y_end + (1.55 if scale_bar is True else 0.12)
     W = (x1 + 0.6) * cell_w; H = (bot - top) * row_h
     fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0.6 / (x1 + 0.6), 0, 1 - 0.6 / (x1 + 0.6), 1])
@@ -69,8 +69,8 @@ def draw(rows, groups, cycles, heads, out, bottom_label, cell_w=0.19, row_h=0.13
             a0, a1 = L[4 * k] + 0.05, L[4 * k + 3] + CW[4 * k + 3] - 0.05
             b0, b1 = xr + k * stat_w + 0.05, xr + (k + 1) * stat_w - 0.3
             for u0, u1 in ((a0, a1), (b0, b1)):
-                ax.text((u0 + u1) / 2, -1.55, c, ha="center", va="bottom", fontsize=fs, fontweight="bold")
-                ax.plot([u0, u1], [-1.5, -1.5], color="black", lw=0.6)
+                ax.text((u0 + u1) / 2, -1.93, c, ha="center", va="bottom", fontsize=fs, fontweight="bold")
+                ax.plot([u0, u1], [-1.86, -1.86], color="black", lw=0.6)
     # layer labels with a bracket, left of the row labels
     fig.canvas.draw(); rr = fig.canvas.get_renderer(); inv = ax.transData.inverted()
     xmin = min(inv.transform(t.get_window_extent(rr))[0, 0] for t in ax.texts if t.get_ha() == "right")
@@ -81,7 +81,7 @@ def draw(rows, groups, cycles, heads, out, bottom_label, cell_w=0.19, row_h=0.13
     if corner:
         fig.canvas.draw(); ext = lambda t: inv.transform(t.get_window_extent(rr))
         xl = min(ext(t)[0, 0] for t in ax.texts)            # left edge of the layer labels
-        yb0, yb1 = (-1.6, -1.3) if cycles[0] else (-1.45, -1.15)
+        yb0, yb1 = (-1.98, -1.66) if cycles[0] else (-1.45, -1.15)
         ax.text(xl, yb0 - 0.1, "scale", ha="left", va="bottom", fontsize=fs - 1.2, fontweight="bold")
         xb0 = xl + 0.1; xb1 = ext(t_sample)[0, 0] - 0.6
         cax = ax.inset_axes([xb0, yb0, xb1 - xb0, yb1 - yb0], transform=ax.transData)

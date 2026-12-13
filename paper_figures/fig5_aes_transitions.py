@@ -34,4 +34,4 @@ for A, run in ((A2, "cell"), (A3, "route")):
 print("AES-P1, N = %d: label | 4 samples round-10 cycle | 4 samples ciphertext cycle | glitches, r, bytes per cycle" % len(HYP))
 for r in rows: print("%-15s %s | %s" % (r[0], " ".join("%6.0f" % v for v in r[1]), " ".join("%6s" % v for v in r[2])))
 import heatmap_style
-W, H = heatmap_style.draw(rows, [(0, 0, "L1"), (1, 4, "L2"), (5, 8, "L3")], ["R9 update", "R10 update"], ["glitches", "$r$", "bytes"], OUT, "transitions per sample (5 ns each)", cell_w=0.172, row_h=0.115, fs_big=6.2, stat_x=(0.95, 2.45, 3.65), stat_w=4.55, grp_gap=0.36, cyc_gap=0.65, fs_head=6.9, scale_bar="corner", col_w=(1.12, 1, 0.55, 0.55))
+W, H = heatmap_style.draw(rows, [(0, 0, "L1"), (1, 4, "L2"), (5, 8, "L3")], ["R9 update", "R10 update"], ["glitches", "$r$", "bytes"], OUT, "transitions per sample (5 ns each)", cell_w=0.172, row_h=0.125, fs=8.0, fs_big=6.4, stat_x=(0.95, 2.5, 3.75), stat_w=4.8, grp_gap=0.42, cyc_gap=0.75, fs_head=7.0, scale_bar="corner", col_w=(1.2, 1.05, 0.62, 0.62))
