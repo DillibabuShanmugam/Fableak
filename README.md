@@ -1,6 +1,6 @@
 # FabLeak
 
-    pip install numpy scipy matplotlib
+    pip install -r requirements.txt
     make figures
     make tables
     make rootcause

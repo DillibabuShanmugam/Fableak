@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm, ListedColormap
 from matplotlib.patches import Rectangle
 
-plt.rcParams.update({"font.family": "serif", "font.serif": ["TeX Gyre Termes", "Nimbus Roman", "Times New Roman"],
+plt.rcParams.update({"font.family": "serif", "font.serif": ["TeX Gyre Termes", "Nimbus Roman", "Times New Roman", "STIXGeneral"],
                      "mathtext.fontset": "stix"})
 
 

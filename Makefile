@@ -5,13 +5,13 @@ F = paper_figures
 unexport FABLEAK_ROOT
 
 figures:
-	cd $(F) && pdflatex -interaction=batchmode fig1_layers.tex && pdflatex -interaction=batchmode fig2_flow.tex && rm -f fig1_layers.aux fig1_layers.log fig2_flow.aux fig2_flow.log
 	python3 $(F)/fig3_power_layers.py
 	python3 $(F)/fig4_tvla_time.py
 	python3 $(F)/fig5_aes_transitions.py
 	python3 $(F)/fig6_correct_key_corr.py
 	python3 $(F)/fig7_measured_corr.py
 	python3 $(F)/fig8_prince_transitions.py
+	-cd $(F) && pdflatex -interaction=batchmode fig1_layers.tex && pdflatex -interaction=batchmode fig2_flow.tex && rm -f fig1_layers.aux fig1_layers.log fig2_flow.aux fig2_flow.log
 
 tables:
 	python3 analysis/aes_glitch_split.py
