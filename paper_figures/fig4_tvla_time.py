@@ -10,7 +10,7 @@ D = HERE
 L = lambda f: json.load(open(os.path.join(D, f)))
 O = HERE
 LO = lambda f: json.load(open(os.path.join(O, f)))
-DATA = [("AES-P1", LO("tvla_time_aes_n2159.json"), LO("cpa_time_aes_n2159.json"), 10, [0, 2, 4, 6, 8, 10], 3),
+DATA = [("AES-P1 ($N=2159$)", LO("tvla_time_aes_n2159.json"), LO("cpa_time_aes_n2159.json"), 10, [0, 2, 4, 6, 8, 10], 3),
         ("PRINCE-P1 ($N=1000$)", L("tvla_time_prince.json"), L("cpa_time_prince.json"), 30, [0, 10, 20, 30], 7)]
 rows = [("L1", "L1", "#1f77b4"), ("L2", "L2", "#2ca02c"),
         ("L3", "L3", "#d62728"), ("L3resL1", "L3 res.", "#d62728")]

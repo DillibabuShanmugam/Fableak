@@ -1,4 +1,4 @@
-# Description: Fig. 5, AES-P1 transitions per layer and operation in the R9 and R10 update cycles, with glitches, correlation and recovered bytes (N = 2159)
+# Description: Fig. 5, AES-P1 transitions per layer and operation in the R9 and R10 update cycles, with glitches, correlation and recovered bytes (N = 2000)
 # Authors: Dillibabu Shanmugam, Patrick Schaumont
 # Affiliation: WPI
 import glob, os, sys, io, re, contextlib
@@ -9,11 +9,12 @@ with contextlib.redirect_stdout(io.StringIO()):
     import stage_timing_lastround as S
 sys.path.insert(0, os.path.join(S.AES, "sca"))
 from aescore import KEY_CW305, key_expansion, SR_SRC, HW, NP_INV, corr_rows
-keys = sorted(S.nm); opk = np.array([S.op(k) for k in keys])
-# AES-P1 archive, N = 2159: the same traces as Table I and Fig. 4 (windows 10 and 11 = R9 and R10 update)
-d = np.load(os.path.join(S.AES, "data", "rounds_archive.npz"), allow_pickle=True)
-A2 = d["T2"][:, 10:12].astype(np.float32); A3 = d["T3"][:, 10:12].astype(np.float32)
-CT = np.array([[int(str(c)[2 * i:2 * i + 2], 16) for i in range(16)] for c in d["ct"]], np.int64); HYP = A3[:, 1][:, opk == "state register"].sum(1)
+keys = sorted(S.nm); opk = np.array([S.op(k) for k in keys]); A2 = []; A3 = []; CT = []
+# the 2000-trace set (windows 10 and 11 = R9 and R10 update)
+for f in sorted(glob.glob(os.path.join(S.M, "measured_vs_model/data/rounds/r*.npz"))):
+    if f.endswith(".tmp.npz"): continue
+    d = np.load(f, allow_pickle=True); A2.append(d["T2"][10:12].astype(np.int16)); A3.append(d["T3"][10:12].astype(np.int16)); CT.append([int(str(d["ct"])[2 * i:2 * i + 2], 16) for i in range(16)])
+A2 = np.array(A2, float); A3 = np.array(A3, float); CT = np.array(CT, np.int64); HYP = A3[:, 1][:, opk == "state register"].sum(1)
 k10 = np.frombuffer(key_expansion(KEY_CW305)[10], dtype=np.uint8).astype(int); g = np.arange(256, dtype=np.int64)[:, None]
 HY = [HW[NP_INV[CT[:, m][None, :] ^ g] ^ CT[:, SR_SRC[m]][None, :]] for m in range(16)]
 def rec(tr):
